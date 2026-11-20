@@ -40,17 +40,23 @@ export default function BannerSlider() {
         {items.map((b, n) => {
           const title = pick(b.title_en, b.title_ur);
           const sub = pick(b.subtitle_en, b.subtitle_ur);
-          const inner = (
-            <>
-              <img src={b.image_url} alt={title || "GharCare"} loading={n === 0 ? "eager" : "lazy"} />
-              {(title || sub) && (
-                <div className="banner-text">
-                  {title && <h2>{title}</h2>}
-                  {sub && <p>{sub}</p>}
-                  <span className="btn btn-sm btn-light">{t("bookNow")}</span>
-                </div>
-              )}
-            </>
+          // Slides with a title (e.g. service GIFs) use a split layout: green text panel + picture.
+          // Slides without a title are full pre-designed images (text already in the picture).
+          const split = !!title;
+          const inner = split ? (
+            <div className="banner-split">
+              <div className="banner-panel">
+                <span className="banner-chip">{pick("Lahore · Our own verified staff", "لاہور · ہمارا اپنا تصدیق شدہ عملہ")}</span>
+                <h2>{title}</h2>
+                {sub && <p>{sub}</p>}
+                <span className="btn btn-sm banner-cta">{t("bookNow")} →</span>
+              </div>
+              <div className="banner-pic">
+                <img src={b.image_url} alt={title} loading={n === 0 ? "eager" : "lazy"} />
+              </div>
+            </div>
+          ) : (
+            <img src={b.image_url} alt="GharCare" loading={n === 0 ? "eager" : "lazy"} />
           );
           return (
             <div className="banner-slide" key={b.id} aria-hidden={n !== i}>
