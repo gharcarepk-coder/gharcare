@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { rs, useApp } from "../lib/data";
 import { useI18n } from "../lib/i18n";
+import MoreServices from "../components/MoreServices";
 
 export default function Services() {
   const { t, pick } = useI18n();
@@ -38,6 +39,7 @@ export default function Services() {
             </div>
           );
         })}
+        {catalogReady && <MoreServices />}
       </div>
     </section>
   );

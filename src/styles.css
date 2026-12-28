@@ -363,3 +363,6 @@ html[dir="rtl"] .banner-pic { clip-path: polygon(0 0, 92% 0, 100% 100%, 0 100%);
 .legal ul, .legal ol { padding-inline-start: 20px; display: grid; gap: 6px; }
 .footer-call { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: none; }
 .footer-call:hover { text-decoration: underline; }
+.plan-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+/* Pre-designed banners carry their own text: on phones show the whole picture instead of cropping it. */
+@media (max-width: 600px) { .banner-slide a > img { object-fit: contain; background: linear-gradient(135deg, #06382C, #0E7C61); } }

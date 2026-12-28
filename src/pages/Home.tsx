@@ -4,6 +4,7 @@ import { rs, useApp, waLink } from "../lib/data";
 import { useI18n } from "../lib/i18n";
 import { WaIcon } from "../components/Layout";
 import BannerSlider from "../components/BannerSlider";
+import { MoreServiceCards } from "../components/MoreServices";
 
 export default function Home() {
   const { t, pick } = useI18n();
@@ -58,6 +59,7 @@ export default function Home() {
                 {settings.show_prices && minRate(c.id) > 0 && <small>{t("from")} {rs(minRate(c.id))}{t("perHour")}</small>}
               </Link>
             ))}
+            <MoreServiceCards />
           </div>
         </div>
       </section>
