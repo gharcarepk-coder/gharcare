@@ -11,6 +11,8 @@ export type Service = {
   id: string; category_id: string; name_en: string; name_ur: string; description_en: string; description_ur: string;
   hourly_rate: number; daily_rate: number; min_hours: number; sort_order: number; is_active: boolean; image_url: string | null;
 };
+/** No rate set yet: customers can still book, and GharCare confirms the price by phone. */
+export const isQuote = (s?: Pick<Service, "hourly_rate" | "daily_rate"> | null) => !!s && s.hourly_rate <= 0 && s.daily_rate <= 0;
 export type Area = { id: string; name: string; sort_order: number; is_active: boolean; travel_charge: number };
 export type Settings = {
   id: number; business_name: string; town: string; phone: string; whatsapp: string; email: string;

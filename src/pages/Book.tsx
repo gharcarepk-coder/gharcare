@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { rs, supabase, todayISO, useApp } from "../lib/data";
+import { isQuote, rs, supabase, todayISO, useApp } from "../lib/data";
 import { useI18n } from "../lib/i18n";
 
 type Draft = {
@@ -51,6 +51,7 @@ export default function Book() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [svc?.id, d.type]);
 
+  const quote = isQuote(svc);
   const rate = svc ? (d.type === "hourly" ? svc.hourly_rate : svc.daily_rate) : 0;
   const labour = Math.round(rate * d.qty * d.workers);
   const areaObj = areas.find((a) => a.id === d.areaId);
@@ -130,11 +131,11 @@ export default function Book() {
           <div className="field">
             <span>{t("bookingType")}</span>
             <div className="seg">
-              <button type="button" className={d.type === "hourly" ? "on" : ""} disabled={!!svc && svc.hourly_rate <= 0}
+              <button type="button" className={d.type === "hourly" ? "on" : ""} disabled={!!svc && !quote && svc.hourly_rate <= 0}
                 onClick={() => { set("type", "hourly"); set("qty", Math.max(svc?.min_hours || 2, 2)); }}>
                 {t("hourly")}{svc && svc.hourly_rate > 0 && <small>{rs(svc.hourly_rate)}{t("perHour")}</small>}
               </button>
-              <button type="button" className={d.type === "daily" ? "on" : ""} disabled={!!svc && svc.daily_rate <= 0}
+              <button type="button" className={d.type === "daily" ? "on" : ""} disabled={!!svc && !quote && svc.daily_rate <= 0}
                 onClick={() => { set("type", "daily"); set("qty", 1); }}>
                 {t("daily")}{svc && svc.daily_rate > 0 && <small>{rs(svc.daily_rate)}{t("perDay")}</small>}
               </button>
@@ -191,8 +192,9 @@ export default function Book() {
           {err && <p className="error" role="alert">{err}</p>}
 
           <div className="mobile-total">
-            <span>{t("estimate")}</span><b>{rs(total)}</b>
+            <span>{t("estimate")}</span><b>{quote ? t("priceOnRequest") : rs(total)}</b>
           </div>
+          {quote && <p className="muted small">📞 {t("quoteNote")}</p>}
           <button className="btn btn-lg btn-block" disabled={busy}>
             {busy ? t("saving") : session ? t("confirmBooking") : t("loginToBook")}
           </button>
@@ -200,7 +202,13 @@ export default function Book() {
 
         <aside className="card summary">
           <h3>{t("estimate")}</h3>
-          {svc ? (
+          {svc && quote ? (
+            <>
+              <p className="summary-svc">{pick(svc.name_en, svc.name_ur)}</p>
+              <div className="sum-total"><b>{t("priceOnRequest")}</b></div>
+              <p className="muted small">📞 {t("quoteNote")}</p>
+            </>
+          ) : svc ? (
             <>
               <p className="summary-svc">{pick(svc.name_en, svc.name_ur)}</p>
               <div className="sum-row"><span>{rs(rate)} × {d.qty} {d.type === "hourly" ? t("hours") : t("days")}</span></div>

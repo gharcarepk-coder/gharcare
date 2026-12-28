@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
-import { fmtDate, fmtTime, prettyPhone, rs, supabase, useApp } from "../lib/data";
+import { fmtDate, fmtTime, isQuote, prettyPhone, rs, supabase, useApp } from "../lib/data";
 import { useI18n, TKey } from "../lib/i18n";
 
 type MyBooking = {
@@ -18,6 +18,7 @@ export function RequireAuth({ children }: { children: JSX.Element }) {
 
 export function MyBookings() {
   const { t, pick } = useI18n();
+  const { services } = useApp();
   const [rows, setRows] = useState<MyBooking[] | null>(null);
 
   const load = async () => {
@@ -64,7 +65,7 @@ export function MyBookings() {
                 </div>
               )}
               <div className="bc-foot">
-                <span>{t("total")}: <b>{rs(b.final_amount ?? b.est_total)}</b></span>
+                <span>{t("total")}: <b>{b.final_amount == null && isQuote(services.find((s) => s.name_en === b.service_en)) ? t("priceOnRequest") : rs(b.final_amount ?? b.est_total)}</b></span>
                 {(b.status === "pending" || b.status === "confirmed") && (
                   <button className="link-btn danger" onClick={() => cancel(b.id)}>{t("cancel")}</button>
                 )}

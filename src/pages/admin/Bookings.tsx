@@ -124,7 +124,7 @@ function BookingDrawer({ b, service, area, staff, onClose, onSaved }: {
   };
 
   const jobText = `GharCare Job #${b.ref_no}\n${service?.name_en}\n${fmtDate(b.work_date)} at ${fmtTime(b.start_time)}\n${b.quantity} ${b.booking_type === "hourly" ? "hours" : "days"} × ${b.workers} worker(s)\nCustomer: ${b.customer_name} ${prettyPhone(b.customer_phone)}\nAddress: ${b.address}${area ? ", " + area : ""}${b.notes ? `\nWork: ${b.notes}` : ""}`;
-  const custText = `Assalam o Alaikum ${b.customer_name}, your GharCare booking #${b.ref_no} (${service?.name_en}) on ${fmtDate(b.work_date)} at ${fmtTime(b.start_time)} is confirmed.${worker ? ` Your worker: ${worker.full_name} ${prettyPhone(worker.phone)}.` : ""} Estimated: ${rs(b.est_total)}. Thank you!`;
+  const custText = `Assalam o Alaikum ${b.customer_name}, your GharCare booking #${b.ref_no} (${service?.name_en}) on ${fmtDate(b.work_date)} at ${fmtTime(b.start_time)} is confirmed.${worker ? ` Your worker: ${worker.full_name} ${prettyPhone(worker.phone)}.` : ""} ${b.final_amount != null ? `Price: ${rs(b.final_amount)}` : b.rate > 0 ? `Estimated: ${rs(b.est_total)}` : "We will confirm the price with you before work starts"}. Thank you!`;
 
   return (
     <div className="drawer-backdrop" onClick={onClose}>

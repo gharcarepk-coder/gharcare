@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import { rs, useApp } from "../lib/data";
+import { isQuote, rs, useApp } from "../lib/data";
 import { useI18n } from "../lib/i18n";
-import MoreServices from "../components/MoreServices";
+import Plans from "../components/Plans";
 
 export default function Services() {
   const { t, pick } = useI18n();
@@ -27,7 +27,7 @@ export default function Services() {
                       <p className="muted">{pick(s.description_en, s.description_ur)}</p>
                     </div>
                     <div className="svc-foot">
-                      <div className="rates">{settings.show_prices && (<>
+                      <div className="rates">{isQuote(s) && <span>{t("priceOnRequest")}</span>}{settings.show_prices && (<>
                         {s.hourly_rate > 0 && <span><b>{rs(s.hourly_rate)}</b>{t("perHour")}</span>}
                         {s.daily_rate > 0 && <span><b>{rs(s.daily_rate)}</b>{t("perDay")}</span>}</>)}
                       </div>
@@ -39,7 +39,7 @@ export default function Services() {
             </div>
           );
         })}
-        {catalogReady && <MoreServices />}
+        <Plans />
       </div>
     </section>
   );
