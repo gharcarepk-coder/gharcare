@@ -133,11 +133,11 @@ export default function Book() {
             <div className="seg">
               <button type="button" className={d.type === "hourly" ? "on" : ""} disabled={!!svc && !quote && svc.hourly_rate <= 0}
                 onClick={() => { set("type", "hourly"); set("qty", Math.max(svc?.min_hours || 2, 2)); }}>
-                {t("hourly")}{svc && svc.hourly_rate > 0 && <small>{rs(svc.hourly_rate)}{t("perHour")}</small>}
+                {t("hourly")}{svc && svc.hourly_rate > 0 && <small>{rs(svc.hourly_rate)}{t("perHour")} {t("perWorker")}</small>}
               </button>
               <button type="button" className={d.type === "daily" ? "on" : ""} disabled={!!svc && !quote && svc.daily_rate <= 0}
                 onClick={() => { set("type", "daily"); set("qty", 1); }}>
-                {t("daily")}{svc && svc.daily_rate > 0 && <small>{rs(svc.daily_rate)}{t("perDay")}</small>}
+                {t("daily")}{svc && svc.daily_rate > 0 && <small>{rs(svc.daily_rate)}{t("perDay")} {t("perWorker")}</small>}
               </button>
             </div>
           </div>

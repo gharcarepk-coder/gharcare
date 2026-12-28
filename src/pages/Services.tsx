@@ -29,7 +29,8 @@ export default function Services() {
                     <div className="svc-foot">
                       <div className="rates">{isQuote(s) && <span>{t("priceOnRequest")}</span>}{settings.show_prices && (<>
                         {s.hourly_rate > 0 && <span><b>{rs(s.hourly_rate)}</b>{t("perHour")}</span>}
-                        {s.daily_rate > 0 && <span><b>{rs(s.daily_rate)}</b>{t("perDay")}</span>}</>)}
+                        {s.daily_rate > 0 && <span><b>{rs(s.daily_rate)}</b>{t("perDay")}</span>}
+                        {!isQuote(s) && <span>{t("perWorker")}</span>}</>)}
                       </div>
                       <Link to={`/book/?service=${s.id}`} className="btn btn-sm">{t("bookNow")}</Link>
                     </div>

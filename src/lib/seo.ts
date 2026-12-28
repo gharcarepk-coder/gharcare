@@ -12,7 +12,7 @@ export const PAGES: Record<string, PageSeo> = {
   },
   "/services": {
     title: "Home Services & Rates in Lahore — Cleaning, Solar Panel Cleaning, Plumbing, AC | GharCare PK",
-    description: "All GharCare PK services in Lahore: house and deep cleaning, solar panel cleaning, plumber, electrician, AC service, car and bike mechanic, painter, carpenter, mali, welding, home shifting labour, and office and gym cleaning.",
+    description: "All GharCare PK services in Lahore: house and deep cleaning, solar panel cleaning, plumber, electrician, AC service, car and bike mechanic, painter, carpenter, mali, welding, pest control, wallpaper and wall panelling, home shifting labour, and office and gym cleaning.",
     index: true,
   },
   "/book": {
